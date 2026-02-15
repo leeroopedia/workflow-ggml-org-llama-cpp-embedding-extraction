@@ -1,0 +1,35 @@
+# Default configuration for embedding extraction
+#
+# Model settings
+model:
+  path: "models/your-embedding-model.gguf"  # Path to GGUF embedding model
+  n_gpu_layers: -1                           # -1 = offload all layers to GPU
+  use_mmap: true                             # Memory-map the model file
+
+# Context settings
+context:
+  n_ctx: 512          # Context window size (max tokens per input)
+  n_batch: 512        # Batch size for processing tokens
+  n_threads: 4        # Number of CPU threads
+  embeddings: true    # Must be true for embedding extraction
+
+# Pooling strategy
+# Options: "mean", "cls", "last", "none"
+# - mean: Average all token embeddings (most common)
+# - cls:  Use the [CLS] / first token embedding
+# - last: Use the last token embedding
+# - none: Return per-token embeddings (no pooling)
+pooling_type: "mean"
+
+# Normalization
+# Options: -1 (none), 0 (max-abs/int16), 2 (L2/euclidean), or any p-norm integer
+embd_normalize: 2
+
+# Output settings
+output:
+  format: "json"      # "json", "json+", "array", "raw", or "console"
+  file: null           # Output file path (null = stdout)
+
+# Input settings
+input:
+  separator: "\n"      # Separator for splitting multi-line input
